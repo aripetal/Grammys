@@ -2,178 +2,392 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Preparar vídeo para o Twitter</title>
-<meta name="claude:search" content="Ferramenta que prepara um vídeo no navegador, sem enviar nada para servidor, com resolução, taxa de quadros e bitrate ideais para postar no Twitter (X) com menos perda de qualidade. Você escolhe o arquivo, ajusta as opções, baixa o MP4 e abre a tela de postagem. Visual claro e escuro, em português.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<title>Colagem de quadrados</title>
+<meta name="claude:search" content="Ferramenta para montar colagens de fotos em quadrados. A pessoa escolhe quantos quadrados quer, envia as fotos e escolhe o formato da imagem final (quadrado, retângulo, retrato, panorama, stories ou círculo), depois baixa o resultado. Também chamado de photo grid, mosaico de fotos ou criador de colagem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#e9eef2;--panel:#fff;--ink:#14212b;--mute:#566673;--line:#c9d4dc;--acc:#1566d6;--acc-ink:#fff;--warn:#9a5b00;--ok:#14733f}
+:root{--bg:#E7E9EE;--panel:#FFFFFF;--ink:#15171C;--muted:#5B6270;--line:#CBD0DA;--accent:#2740F5;--accent-ink:#FFFFFF;--soft:#EEF0F6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161B;--panel:#1D2027;--ink:#EDEFF4;--muted:#9AA1AF;--line:#313642;--accent:#8796FF;--accent-ink:#0E1122;--soft:#262A33;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14161B;--panel:#1D2027;--ink:#EDEFF4;--muted:#9AA1AF;--line:#313642;--accent:#8796FF;--accent-ink:#0E1122;--soft:#262A33;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1820;--panel:#16232d;--ink:#e6eef3;--mute:#93a5b2;--line:#2a3b47;--acc:#5aa2ff;--acc-ink:#07131f;--warn:#e8b25a;--ok:#5fd08f}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1820;--panel:#16232d;--ink:#e6eef3;--mute:#93a5b2;--line:#2a3b47;--acc:#5aa2ff;--acc-ink:#07131f;--warn:#e8b25a;--ok:#5fd08f}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
-main{max-width:720px;margin:0 auto;padding:28px 18px 48px}
-h1{font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.05;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
-.lead{color:var(--mute);margin:0 0 22px;max-width:60ch}
-.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:14px}
-#drop{border:2px dashed var(--line);text-align:center;padding:34px 14px;cursor:pointer}
-#drop.over{border-color:var(--acc)}
-#drop strong{display:block;font-size:1.1rem}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-label{display:block;font-size:.9rem;color:var(--mute)}
-select{width:100%;margin-top:4px;padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
-button,.btn{display:inline-block;background:var(--acc);color:var(--acc-ink);border:0;border-radius:6px;padding:11px 18px;font:600 1rem "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer;text-decoration:none}
-button:disabled{opacity:.45;cursor:not-allowed}
-.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-progress{width:100%;height:10px;accent-color:var(--acc)}
-video{width:100%;max-height:340px;background:#000;border-radius:6px}
-.msg{font-size:.92rem;margin:8px 0 0}
-.warn{color:var(--warn)}.ok{color:var(--ok)}
-.note{font-size:.88rem;color:var(--mute)}
-[hidden]{display:none!important}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 48px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 6px;letter-spacing:-.02em;font-weight:700}
+.lead{margin:0 0 24px;color:var(--muted);max-width:60ch}
+.app{display:grid;grid-template-columns:minmax(300px,360px) 1fr;gap:20px;align-items:start}
+@media (max-width:820px){.app{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.panel section+section{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+h2{font-size:15px;margin:0 0 10px;font-weight:700}
+.row{display:flex;gap:10px;align-items:center}
+input[type=range]{flex:1;accent-color:var(--accent);min-width:0}
+input[type=number]{width:64px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink);font:inherit;text-align:center}
+select{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink);font:inherit}
+input[type=color]{width:44px;height:34px;border:1px solid var(--line);border-radius:6px;background:var(--soft);padding:2px}
+label.field{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;margin:10px 0 4px}
+label.field output{color:var(--muted);font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.drop{display:block;border:1.5px dashed var(--line);border-radius:8px;padding:18px 12px;text-align:center;cursor:pointer;background:var(--soft)}
+.drop:hover,.drop.over,.drop:focus-within{border-color:var(--accent)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.drop b{display:block}
+.drop span{color:var(--muted);font-size:14px}
+.count{font-size:14px;color:var(--muted);margin:10px 0 0;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.link{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;font-size:14px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-top:10px;max-height:180px;overflow:auto}
+.thumb{position:relative;aspect-ratio:1;border-radius:6px;overflow:hidden;background:var(--soft)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb button{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:13px;line-height:1;padding:0}
+.formats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fmt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--soft);font-size:13px}
+.fmt[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.fmt .box{width:30px;height:30px;display:grid;place-items:center}
+.fmt .shape{background:var(--muted);border-radius:2px}
+.fmt[aria-pressed=true] .shape{background:var(--accent)}
+.fmt small{color:var(--muted);font-size:12px}
+.check{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:12px}
+.check input{accent-color:var(--accent);width:16px;height:16px}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px;align-items:center;min-height:320px}
+.canvaswrap{width:100%;display:grid;place-items:center}
+canvas{max-width:100%;max-height:72vh;width:auto;height:auto;border-radius:4px;box-shadow:0 0 0 1px var(--line)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:var(--soft);font-weight:500}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.status{min-height:22px;color:var(--muted);font-size:14px;text-align:center;margin:0}
+canvas{touch-action:none;cursor:grab}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center;width:100%}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.segbtn{padding:8px 12px;border:0;background:var(--soft);font-size:14px}
+.segbtn[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.zoomrow{display:flex;gap:8px;align-items:center;font-size:14px}
+.zoomrow input[type=range]{width:140px;flex:none}
+.hint{margin:0;font-size:14px;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion:no-preference){.fmt,.btn,.drop{transition:border-color .15s,background .15s}}
 </style>
 </head>
 <body>
-<main>
-<h1>Prepare o vídeo antes de postar no Twitter</h1>
-<p class="lead">O Twitter recomprime todo vídeo que recebe, e nenhum site consegue impedir isso. Esta página entrega o arquivo no formato que ele aceita melhor, para a recompressão estragar menos. Tudo roda no seu navegador: o vídeo não é enviado para lugar nenhum.</p>
-
-<div class="box" id="drop" tabindex="0" role="button" aria-label="Escolher vídeo">
-  <strong>Escolha ou arraste um vídeo aqui</strong>
-  <span class="note" id="fname">MP4, MOV ou WebM</span>
-  <input type="file" id="file" accept="video/*" hidden>
-</div>
-
-<div class="box" id="cfg" hidden>
-  <div class="opts">
-    <label>Resolução
-      <select id="res"><option value="1080" selected>1080p (recomendado)</option><option value="720">720p</option><option value="0">Manter a original</option></select></label>
-    <label>Quadros por segundo
-      <select id="fps"><option value="30" selected>30 fps</option><option value="60">60 fps</option></select></label>
-    <label>Bitrate de vídeo
-      <select id="br"><option value="6000000">6 Mbps (arquivo menor)</option><option value="8000000">8 Mbps</option><option value="10000000" selected>10 Mbps</option><option value="12000000">12 Mbps (arquivo maior)</option></select></label>
+<div class="wrap">
+  <h1>Colagem de quadrados</h1>
+  <p class="lead">Escolha quantos quadrados quer, envie as fotos e defina o formato. A colagem se monta sozinha.</p>
+  <div class="app">
+    <div class="panel">
+      <section>
+        <h2>Quantidade de quadrados</h2>
+        <div class="row">
+          <input type="range" id="nRange" min="1" max="60" value="9" aria-label="Quantidade de quadrados">
+          <input type="number" id="nNum" min="1" max="60" value="9" aria-label="Quantidade de quadrados">
+        </div>
+      </section>
+      <section>
+        <h2>Fotos</h2>
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept="image/*" multiple>
+          <b>Escolher fotos</b>
+          <span>ou arraste os arquivos para cá</span>
+        </label>
+        <p class="count"><span id="photoCount">Nenhuma foto enviada</span><span id="photoActions"></span></p>
+        <div class="thumbs" id="thumbs"></div>
+      </section>
+      <section>
+        <h2>Formato da imagem</h2>
+        <div class="formats" id="formats"></div>
+      </section>
+      <section>
+        <h2>Ajustes</h2>
+        <label class="field" for="gap">Espaço entre quadrados <output id="gapO">16</output></label>
+        <input type="range" id="gap" min="0" max="80" value="16" style="width:100%">
+        <label class="field" for="round">Cantos arredondados <output id="roundO">0</output></label>
+        <input type="range" id="round" min="0" max="100" value="0" style="width:100%">
+        <label class="field" for="fit">Encaixe da foto</label>
+        <select id="fit"><option value="cover">Preencher o quadrado (corta as bordas)</option><option value="contain">Mostrar a foto inteira</option></select>
+        <label class="field" for="bg">Cor do fundo <input type="color" id="bg" value="#ffffff"></label>
+        <label class="check"><input type="checkbox" id="repeat" checked> Repetir fotos se faltar para os quadrados</label>
+      </section>
+    </div>
+    <div class="stage">
+      <div class="canvaswrap"><canvas id="cv" role="img" aria-label="Prévia da colagem"></canvas></div>
+      <div class="tools">
+        <div class="seg" role="group" aria-label="O que arrastar faz">
+          <button type="button" class="segbtn" id="mSwap" aria-pressed="true">Trocar de lugar</button>
+          <button type="button" class="segbtn" id="mFrame" aria-pressed="false">Mover dentro do quadrado</button>
+        </div>
+        <label class="zoomrow" for="zoom">Zoom <input type="range" id="zoom" min="100" max="400" value="100" disabled> <button class="link" id="center" type="button">Centralizar</button></label>
+      </div>
+      <p class="hint" id="hint">Arraste um quadrado sobre outro para trocar as fotos de lugar.</p>
+      <div class="actions">
+        <button class="btn" id="shuffle" type="button">Embaralhar</button>
+        <button class="btn primary" id="save" type="button">Baixar colagem</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
   </div>
-  <p class="msg" id="info"></p>
-  <div class="row" style="margin-top:12px"><button id="go">Preparar vídeo</button></div>
-  <p class="note">O processamento acontece em tempo real: um vídeo de 1 minuto leva cerca de 1 minuto. Deixe esta aba aberta e visível até terminar. Funciona melhor no Chrome e no Edge.</p>
 </div>
-
-<div class="box" id="prog" hidden>
-  <progress id="bar" value="0" max="1"></progress>
-  <p class="msg" id="ptxt">Processando…</p>
-</div>
-
-<div class="box" id="out" hidden>
-  <video id="result" controls playsinline></video>
-  <p class="msg" id="rinfo"></p>
-  <div class="row" style="margin-top:12px">
-    <a class="btn" id="dl" download>Baixar vídeo</a>
-    <button class="btn alt" id="share" hidden>Compartilhar com o X</button>
-    <a class="btn alt" href="https://x.com/compose/post" target="_blank" rel="noopener">Abrir tela de postagem</a>
-  </div>
-  <p class="note">No celular, use Compartilhar com o X para abrir a postagem já com o vídeo e escolha o app do X. No computador, baixe o arquivo e anexe na tela de postagem, porque o X não aceita vídeo anexado por link.</p>
-</div>
-</main>
-
 <script>
-(function(){
-var $=function(id){return document.getElementById(id)};
-var drop=$("drop"),input=$("file"),vid=document.createElement("video");
-var src=null,url=null,MAX=140;
-vid.playsInline=true;vid.preload="auto";
+const $=s=>document.querySelector(s);
+const FORMATS=[
+ {n:'Quadrado',r:[1,1]},{n:'Retângulo',r:[4,3]},{n:'Retrato',r:[3,4]},
+ {n:'Panorama',r:[16,9]},{n:'Stories',r:[9,16]},{n:'Círculo',r:[1,1],circle:true}];
+const S={n:9,fmt:0,gap:16,round:0,bg:'#ffffff',fit:'cover',repeat:true,photos:[],map:[],adj:[],sel:-1,mode:'swap'};
+const LONG=2400, MAXPHOTOS=120;
+const cv=$('#cv');
+let dl=null;
+try{ if(window.claude&&claude.use){ claude.use('downloads').then(d=>{dl=d}).catch(()=>{}); } }catch(e){}
 
-function pick(f){
-  if(!f||f.type.indexOf("video")!==0){return}
-  if(url)URL.revokeObjectURL(url);
-  url=URL.createObjectURL(f);vid.src=url;src=f;
-  $("fname").textContent=f.name;
-  vid.onloadedmetadata=function(){
-    var d=Math.round(vid.duration);
-    var t=vid.videoWidth+"×"+vid.videoHeight+", "+d+" s, "+(f.size/1048576).toFixed(0)+" MB.";
-    if(vid.duration>MAX){t+=" Passa de 140 s: o resultado será cortado em 2:20, limite de contas sem Premium."}
-    $("info").textContent="Original: "+t;
-    $("info").className="msg"+(vid.duration>MAX?" warn":"");
-    $("cfg").hidden=false;$("out").hidden=true;
-  };
-}
-drop.onclick=function(){input.click()};
-drop.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();input.click()}};
-input.onchange=function(){pick(input.files[0])};
-drop.ondragover=function(e){e.preventDefault();drop.classList.add("over")};
-drop.ondragleave=function(){drop.classList.remove("over")};
-drop.ondrop=function(e){e.preventDefault();drop.classList.remove("over");pick(e.dataTransfer.files[0])};
+function say(t){ $('#status').textContent=t||''; }
 
-function even(n){return Math.max(2,Math.round(n/2)*2)}
-function size(){
-  var s=+$("res").value,w=vid.videoWidth,h=vid.videoHeight;
-  if(!s)return[even(w),even(h)];
-  var short=Math.min(w,h),k=s/short;
-  var nw=w*k,nh=h*k,long=Math.max(nw,nh);
-  if(long>1920){var c=1920/long;nw*=c;nh*=c}
-  return[even(nw),even(nh)];
-}
-function mime(){
-  var l=["video/mp4;codecs=avc1.640028,mp4a.40.2","video/mp4;codecs=avc1,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm"];
-  for(var i=0;i<l.length;i++){if(window.MediaRecorder&&MediaRecorder.isTypeSupported(l[i]))return l[i]}
-  return "";
-}
+/* formato */
+const fmtWrap=$('#formats');
+FORMATS.forEach((f,i)=>{
+  const b=document.createElement('button');
+  b.type='button'; b.className='fmt'; b.setAttribute('aria-pressed',i===0);
+  const [a,c]=f.r, m=Math.max(a,c), w=Math.round(26*a/m), h=Math.round(26*c/m);
+  b.innerHTML='<span class="box"><span class="shape" style="width:'+w+'px;height:'+h+'px;'+(f.circle?'border-radius:50%':'')+'"></span></span><span>'+f.n+'</span><small>'+(f.circle?'redondo':a+':'+c)+'</small>';
+  b.onclick=()=>{S.fmt=i;[...fmtWrap.children].forEach((x,j)=>x.setAttribute('aria-pressed',j===i));draw()};
+  fmtWrap.appendChild(b);
+});
 
-$("go").onclick=function(){
-  var m=mime();
-  if(!m){alert("Este navegador não consegue gravar vídeo. Use o Chrome ou o Edge.");return}
-  var dim=size(),W=dim[0],H=dim[1],fps=+$("fps").value;
-  var cv=document.createElement("canvas");cv.width=W;cv.height=H;
-  var ctx=cv.getContext("2d");ctx.imageSmoothingQuality="high";
-  var ac=new (window.AudioContext||window.webkitAudioContext)();
-  var tracks=cv.captureStream(fps).getTracks();
-  try{
-    var node=ac.createMediaElementSource(vid),dest=ac.createMediaStreamDestination();
-    node.connect(dest);tracks=tracks.concat(dest.stream.getAudioTracks());
-  }catch(e){}
-  var rec=new MediaRecorder(new MediaStream(tracks),{mimeType:m,videoBitsPerSecond:+$("br").value,audioBitsPerSecond:192000});
-  var chunks=[],stopped=false,end=Math.min(vid.duration,MAX);
-  rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
-  rec.onstop=function(){
-    ac.close();
-    var type=m.split(";")[0],blob=new Blob(chunks,{type:type});
-    var u=URL.createObjectURL(blob),mb=blob.size/1048576;
-    $("result").src=u;$("dl").href=u;
-    var ext=(type==="video/mp4"?"mp4":"webm");
-    $("dl").download="video_twitter."+ext;
-    var file=new File([blob],"video_twitter."+ext,{type:type});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){
-      $("share").hidden=false;
-      $("share").onclick=function(){navigator.share({files:[file]}).catch(function(){})};
-    }else{$("share").hidden=true}
-    var t="Resultado: "+W+"×"+H+", "+fps+" fps, "+mb.toFixed(0)+" MB.";
-    var cls="msg ok";
-    if(mb>512){t+=" Passa de 512 MB. Refaça com bitrate menor.";cls="msg warn"}
-    if(type!=="video/mp4"){t+=" Seu navegador gerou WebM, e o Twitter só aceita MP4 e MOV. Use o Chrome ou o Edge, ou converta com o script ffmpeg.";cls="msg warn"}
-    $("rinfo").textContent=t;$("rinfo").className=cls;
-    $("prog").hidden=true;$("out").hidden=false;$("go").disabled=false;
-  };
-  function finish(){if(!stopped){stopped=true;vid.pause();if(rec.state!=="inactive")rec.stop()}}
-  function draw(){
-    if(stopped)return;
-    ctx.drawImage(vid,0,0,W,H);
-    $("bar").value=vid.currentTime/end;
-    $("ptxt").textContent="Processando… "+Math.round(vid.currentTime/end*100)+"%";
-    if(vid.currentTime>=end||vid.ended){finish();return}
-    if(vid.requestVideoFrameCallback)vid.requestVideoFrameCallback(draw);else requestAnimationFrame(draw);
-  }
-  $("go").disabled=true;$("prog").hidden=false;$("out").hidden=true;
-  vid.onended=finish;
-  vid.currentTime=0;
-  ac.resume();
-  vid.play().then(function(){rec.start(1000);draw()}).catch(function(){
-    $("ptxt").textContent="Não foi possível iniciar o vídeo. Tente de novo.";$("go").disabled=false;
+/* quantidade */
+function setN(v){ v=Math.max(1,Math.min(60,parseInt(v)||1)); S.n=v; $('#nRange').value=v; $('#nNum').value=v; updateCount(); draw(); }
+$('#nRange').oninput=e=>setN(e.target.value);
+$('#nNum').onchange=e=>setN(e.target.value);
+
+/* ajustes */
+$('#gap').oninput=e=>{S.gap=+e.target.value;$('#gapO').textContent=S.gap;draw()};
+$('#round').oninput=e=>{S.round=+e.target.value;$('#roundO').textContent=S.round+'%';draw()};
+$('#fit').onchange=e=>{S.fit=e.target.value;setMode(S.mode);syncZoom();draw()};
+$('#bg').oninput=e=>{S.bg=e.target.value;draw()};
+$('#repeat').onchange=e=>{S.repeat=e.target.checked;draw()};
+
+/* fotos */
+function loadImg(file){
+  return new Promise(res=>{
+    const url=URL.createObjectURL(file), img=new Image();
+    img.onload=()=>res({img,url,name:file.name});
+    img.onerror=()=>{URL.revokeObjectURL(url);res(null)};
+    img.src=url;
   });
+}
+async function addFiles(list){
+  const files=[...list].filter(f=>f.type.startsWith('image/')).slice(0,MAXPHOTOS-S.photos.length);
+  if(!files.length){say('Escolha arquivos de imagem (JPG, PNG, WebP).');return}
+  say('Carregando fotos…');
+  const got=(await Promise.all(files.map(loadImg))).filter(Boolean);
+  S.photos.push(...got);
+  say(got.length<files.length?'Algumas fotos não puderam ser abertas.':'');
+  renderThumbs(); updateCount(); draw();
+}
+$('#file').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+const drop=$('#drop');
+['dragover','dragenter'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+
+function renderThumbs(){
+  const box=$('#thumbs'); box.textContent='';
+  S.photos.forEach((p,i)=>{
+    const d=document.createElement('div'); d.className='thumb';
+    const im=document.createElement('img'); im.src=p.url; im.alt='';
+    const x=document.createElement('button'); x.type='button'; x.textContent='×'; x.setAttribute('aria-label','Remover foto '+(i+1));
+    x.onclick=()=>{URL.revokeObjectURL(p.url);S.photos.splice(i,1);S.map=[];S.adj=[];S.sel=-1;syncZoom();renderThumbs();updateCount();draw()};
+    d.append(im,x); box.appendChild(d);
+  });
+}
+function updateCount(){
+  const p=S.photos.length, n=S.n, c=$('#photoCount'), a=$('#photoActions'); a.textContent='';
+  if(!p){c.textContent='Nenhuma foto enviada';return}
+  c.textContent=p+(p===1?' foto':' fotos')+' para '+n+(n===1?' quadrado':' quadrados');
+  if(p>n&&p<=60){
+    const b=document.createElement('button'); b.type='button'; b.className='link'; b.textContent='Usar todas as '+p;
+    b.onclick=()=>setN(p); a.appendChild(b);
+  } else if(p>n){ c.textContent+=' (as primeiras '+n+' entram)'; }
+  if(p){
+    const k=document.createElement('button'); k.type='button'; k.className='link'; k.textContent=' Limpar';
+    k.onclick=()=>{S.photos.forEach(x=>URL.revokeObjectURL(x.url));S.photos=[];S.map=[];S.adj=[];S.sel=-1;syncZoom();renderThumbs();updateCount();draw()};
+    a.appendChild(k);
+  }
+}
+$('#shuffle').onclick=()=>{
+  const a=S.photos; if(a.length<2){say('Envie ao menos 2 fotos para embaralhar.');return}
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  say(''); S.map=[];S.adj=[];S.sel=-1; syncZoom(); renderThumbs(); draw();
 };
-})();
+
+/* grade */
+function cells(n,W,H,g){
+  const iw=W-2*g, ih=H-2*g; let best=null;
+  for(let c=1;c<=n;c++){
+    const r=Math.ceil(n/c), cw=(iw-(c-1)*g)/c, ch=(ih-(r-1)*g)/r;
+    if(cw<=4||ch<=4) continue;
+    const s=Math.abs(Math.log(cw/ch));
+    if(!best||s<best.s) best={c,r,s};
+  }
+  if(!best){const c=Math.ceil(Math.sqrt(n));best={c,r:Math.ceil(n/c)}}
+  const {c,r}=best, ch=(ih-(r-1)*g)/r, out=[];
+  for(let ri=0;ri<r;ri++){
+    const k=ri<r-1?c:n-(r-1)*c, cw=(iw-(k-1)*g)/k;
+    for(let j=0;j<k;j++) out.push({x:g+j*(cw+g),y:g+ri*(ch+g),w:cw,h:ch});
+  }
+  return out;
+}
+function idxOf(i){
+  const m=S.map[i]; if(m!==undefined) return m;
+  const n=S.photos.length;
+  if(i<n) return i;
+  return (S.repeat&&n)?i%n:-1;
+}
+function photoFor(i){ const k=idxOf(i); return k>=0?(S.photos[k]||null):null; }
+function geom(c,p,i,over){
+  const a=over||S.adj[i]||{x:0,y:0,z:1}, iw=p.img.naturalWidth, ih=p.img.naturalHeight;
+  const sc=Math.max(c.w/iw,c.h/ih)*a.z, sw=c.w/sc, sh=c.h/sc, fx=iw-sw, fy=ih-sh;
+  return {sc,sw,sh,fx,fy,sx:fx/2+a.x*fx/2,sy:fy/2+a.y*fy/2};
+}
+function dims(L){const r=FORMATS[S.fmt].r[0]/FORMATS[S.fmt].r[1];return r>=1?[L,Math.round(L/r)]:[Math.round(L*r),L]}
+/* tamanho em que nenhuma foto é reduzida (limitado ao que o navegador aguenta) */
+function nativeLong(){
+  const [W,H]=dims(LONG); let k=1;
+  cells(S.n,W,H,S.gap).forEach((c,i)=>{
+    const p=photoFor(i); if(!p) return;
+    const iw=p.img.naturalWidth, ih=p.img.naturalHeight;
+    const za=(S.adj[i]||{z:1}).z;
+    const sc=S.fit==='cover'?Math.max(c.w/iw,c.h/ih)*za:Math.min(c.w/iw,c.h/ih);
+    k=Math.max(k,1/sc);
+  });
+  let L=LONG*k; L=Math.min(L,16000);
+  const [w,h]=dims(L); if(w*h>170e6) L*=Math.sqrt(170e6/(w*h));
+  return Math.round(L);
+}
+function paint(canvas,preview,Lout){
+  const f=FORMATS[S.fmt];
+  const [W,H]=dims(Lout||LONG);
+  const gk=Math.max(W,H)/LONG;
+  canvas.width=W; canvas.height=H;
+  const ctx=canvas.getContext('2d');
+  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
+  ctx.clearRect(0,0,W,H);
+  ctx.save();
+  if(f.circle){ctx.beginPath();ctx.arc(W/2,H/2,W/2,0,Math.PI*2);ctx.clip()}
+  ctx.fillStyle=S.bg; ctx.fillRect(0,0,W,H);
+  const cl=cells(S.n,W,H,S.gap*gk); if(preview) lastCells=cl;
+  cl.forEach((c,i)=>{
+    const rad=Math.min(c.w,c.h)/2*S.round/100, p=photoFor(i);
+    ctx.save();
+    ctx.beginPath();
+    if(ctx.roundRect) ctx.roundRect(c.x,c.y,c.w,c.h,rad); else ctx.rect(c.x,c.y,c.w,c.h);
+    ctx.clip();
+    if(p){
+      const iw=p.img.naturalWidth, ih=p.img.naturalHeight;
+      if(S.fit==='cover'){
+        const g=geom(c,p,i);
+        ctx.drawImage(p.img,g.sx,g.sy,g.sw,g.sh,c.x,c.y,c.w,c.h);
+      } else {
+        ctx.fillStyle='rgba(128,128,128,.15)'; ctx.fillRect(c.x,c.y,c.w,c.h);
+        const sc=Math.min(c.w/iw,c.h/ih), dw=iw*sc, dh=ih*sc;
+        ctx.drawImage(p.img,c.x+(c.w-dw)/2,c.y+(c.h-dh)/2,dw,dh);
+      }
+    } else if(preview){
+      ctx.fillStyle='rgba(128,128,128,.2)'; ctx.fillRect(c.x,c.y,c.w,c.h);
+      ctx.fillStyle='rgba(110,116,130,.9)';
+      ctx.font='600 '+Math.max(18,Math.min(c.w,c.h)/4)+'px "Schibsted Grotesk",system-ui,sans-serif';
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText(String(i+1),c.x+c.w/2,c.y+c.h/2);
+    }
+    ctx.restore();
+  });
+  if(preview){
+    const mark=(c,dash)=>{ctx.lineWidth=10;ctx.strokeStyle='#2740F5';ctx.setLineDash(dash?[30,20]:[]);ctx.strokeRect(c.x+5,c.y+5,c.w-10,c.h-10);ctx.setLineDash([])};
+    if(S.sel>=0&&cl[S.sel]) mark(cl[S.sel],false);
+    if(drag&&S.mode==='swap'&&drag.moved&&drag.target>=0&&drag.target!==drag.i&&cl[drag.target]) mark(cl[drag.target],true);
+  }
+  ctx.restore();
+}
+let lastCells=[],drag=null;
+let raf=0;
+function draw(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>paint(cv,true)); }
+
+/* mover imagens */
+function setMode(m){
+  S.mode=m;
+  $('#mSwap').setAttribute('aria-pressed',m==='swap');
+  $('#mFrame').setAttribute('aria-pressed',m==='frame');
+  $('#hint').textContent=m==='swap'
+    ?'Arraste um quadrado sobre outro para trocar as fotos de lugar.'
+    :(S.fit==='cover'?'Arraste a foto dentro do quadrado para escolher o que aparece. Use o zoom para aproximar.':'Com "Mostrar a foto inteira" não há o que mover. Troque o encaixe para "Preencher o quadrado".');
+  cv.style.cursor=m==='swap'?'grab':'move';
+}
+function syncZoom(){
+  const z=$('#zoom'), ok=S.sel>=0&&!!photoFor(S.sel)&&S.fit==='cover';
+  z.disabled=!ok; z.value=ok?Math.round((S.adj[S.sel]||{z:1}).z*100):100;
+}
+function cellAt(e){
+  const r=cv.getBoundingClientRect(), x=(e.clientX-r.left)*cv.width/r.width, y=(e.clientY-r.top)*cv.height/r.height;
+  return {i:lastCells.findIndex(c=>x>=c.x&&x<=c.x+c.w&&y>=c.y&&y<=c.y+c.h),x,y};
+}
+function swapSlots(i,j){
+  const a=idxOf(i), b=idxOf(j);
+  S.map[i]=b; S.map[j]=a;
+  const t=S.adj[i]; S.adj[i]=S.adj[j]; S.adj[j]=t;
+  S.sel=j;
+}
+$('#mSwap').onclick=()=>setMode('swap');
+$('#mFrame').onclick=()=>setMode('frame');
+cv.addEventListener('pointerdown',e=>{
+  const h=cellAt(e); if(h.i<0) return;
+  S.sel=h.i; syncZoom();
+  drag={i:h.i,x:h.x,y:h.y,a:{...(S.adj[h.i]||{x:0,y:0,z:1})},target:-1,moved:false};
+  cv.setPointerCapture(e.pointerId); draw();
+});
+cv.addEventListener('pointermove',e=>{
+  if(!drag) return;
+  const h=cellAt(e), dx=h.x-drag.x, dy=h.y-drag.y;
+  if(Math.abs(dx)+Math.abs(dy)>6) drag.moved=true;
+  if(S.mode==='swap'){ drag.target=h.i; }
+  else{
+    const p=photoFor(drag.i), c=lastCells[drag.i];
+    if(p&&c&&S.fit==='cover'){
+      const g=geom(c,p,drag.i,drag.a);
+      const nx=g.fx>0?drag.a.x-dx/g.sc/(g.fx/2):0, ny=g.fy>0?drag.a.y-dy/g.sc/(g.fy/2):0;
+      S.adj[drag.i]={x:Math.max(-1,Math.min(1,nx)),y:Math.max(-1,Math.min(1,ny)),z:drag.a.z};
+    }
+  }
+  draw();
+});
+const endDrag=()=>{
+  if(!drag) return;
+  if(S.mode==='swap'&&drag.moved&&drag.target>=0&&drag.target!==drag.i) swapSlots(drag.i,drag.target);
+  drag=null; syncZoom(); draw();
+};
+cv.addEventListener('pointerup',endDrag);
+cv.addEventListener('pointercancel',endDrag);
+$('#zoom').oninput=e=>{
+  if(S.sel<0) return;
+  const a=S.adj[S.sel]||{x:0,y:0,z:1};
+  S.adj[S.sel]={x:a.x,y:a.y,z:e.target.value/100}; draw();
+};
+$('#center').onclick=()=>{ if(S.sel>=0){ delete S.adj[S.sel]; syncZoom(); draw(); } };
+
+/* baixar */
+$('#save').onclick=()=>{
+  if(!S.photos.length){say('Envie as fotos primeiro.');return}
+  say('Gerando a colagem em alta qualidade…');
+  const t=document.createElement('canvas'); const first=nativeLong(); let L=first;
+  const make=()=>{ paint(t,false,L); t.toBlob(async blob=>{
+    if(!blob&&L>1500){L=Math.round(L*0.75);make();return}
+    if(!blob){say('Não consegui gerar a imagem. Tente com menos fotos.');return}
+    const note=L<first?' O tamanho máximo que este aparelho aguenta foi usado.':'';
+    if(!dl){say('Aqui o download direto não está disponível. Clique com o botão direito na colagem e escolha salvar imagem.');return}
+    try{ await dl.save({filename:'colagem.png',data:blob}); say('Colagem salva em '+t.width+'×'+t.height+' px.'+note); }
+    catch(e){ if(!e||e.code!=='declined') say('Não consegui salvar. Tente de novo.'); }
+  },'image/png'); };
+  make();
+};
+
+updateCount(); draw();
 </script>
 </body>
 </html>
